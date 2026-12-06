@@ -1,0 +1,13 @@
+# Local development configuration for the API worker only.
+# Vite serves the frontend and proxies /api (including WebSockets) here.
+name = "meridian-dev"
+main = "worker/index.ts"
+compatibility_date = "2024-12-30"
+
+[[durable_objects.bindings]]
+name = "GAME_ROOM"
+class_name = "GameRoom"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["GameRoom"]

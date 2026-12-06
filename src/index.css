@@ -1,0 +1,259 @@
+@import '@fontsource-variable/inter/wght.css';
+@import '@fontsource-variable/space-grotesk/wght.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  html {
+    background-color: #070a0f;
+  }
+
+  body {
+    @apply bg-ink font-sans text-chalk antialiased;
+    overscroll-behavior: none;
+  }
+
+  ::selection {
+    background: rgba(94, 234, 212, 0.28);
+    color: #f4fffc;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #26313f transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: #26313f;
+    border-radius: 999px;
+  }
+
+  button,
+  input {
+    font: inherit;
+  }
+
+  input::placeholder {
+    @apply text-muted-2;
+  }
+}
+
+@layer components {
+  .app-bg {
+    background-color: #070a0f;
+    background-image:
+      radial-gradient(ellipse 75% 55% at 50% -8%, rgba(45, 212, 191, 0.13), transparent 68%),
+      radial-gradient(ellipse 45% 35% at 100% 10%, rgba(96, 165, 250, 0.07), transparent 70%),
+      linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+    background-size: auto, auto, 64px 64px, 64px 64px;
+  }
+
+  .glass {
+    @apply border border-white/[0.09] bg-panel/80 backdrop-blur-2xl;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.045),
+      0 24px 80px rgba(0, 0, 0, 0.4);
+  }
+
+  .glass-soft {
+    @apply border border-white/[0.07] bg-ink/65 backdrop-blur-xl;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  }
+
+  .field {
+    @apply h-11 w-full rounded-xl border border-white/10 bg-black/25 px-3.5 text-sm text-chalk outline-none transition-colors placeholder:text-muted-2 focus:border-mint/50 focus:ring-2 focus:ring-mint/10;
+  }
+
+  .field-lg {
+    @apply h-12 rounded-xl text-[15px];
+  }
+
+  .hairline {
+    @apply h-px w-full bg-white/[0.07];
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  .no-tap {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* MapillaryJS sits under our own HUD. Keep its required attribution visible
+   and out of the way of the guess map. */
+.mapillary-viewer {
+  height: 100%;
+  width: 100%;
+}
+
+.mapillary-attribution-container {
+  left: 14px !important;
+  right: auto !important;
+  bottom: 14px !important;
+  height: 22px !important;
+  border-radius: 6px;
+  overflow: hidden;
+  opacity: 0.82;
+}
+
+.mapillary-attribution-username,
+.mapillary-attribution-date {
+  line-height: 22px !important;
+}
+
+/* MapLibre */
+.maplibregl-map {
+  font-family: 'Inter Variable', Inter, system-ui, sans-serif;
+}
+
+.guess-map .maplibregl-ctrl-group {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(7, 10, 15, 0.72);
+  backdrop-filter: blur(12px);
+  box-shadow: none;
+  overflow: hidden;
+}
+
+.guess-map .maplibregl-ctrl-group button {
+  width: 30px;
+  height: 30px;
+  background-color: transparent;
+}
+
+.guess-map .maplibregl-ctrl-group button + button {
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+.guess-map .maplibregl-ctrl-group button .maplibregl-ctrl-icon {
+  filter: invert(80%);
+}
+
+.guess-map .maplibregl-ctrl-bottom-right {
+  bottom: 6px;
+  right: 6px;
+}
+
+.guess-map .maplibregl-ctrl-bottom-left {
+  display: none;
+}
+
+.guess-map .maplibregl-ctrl-attrib {
+  border-radius: 5px;
+  background: rgba(7, 10, 15, 0.65) !important;
+  font-size: 9px;
+  color: #8794a7;
+}
+
+.guess-map .maplibregl-ctrl-attrib:not([open]) {
+  width: 22px;
+  height: 22px;
+  min-height: 22px;
+  overflow: hidden;
+}
+
+.guess-map .maplibregl-ctrl-attrib:not([open]) .maplibregl-ctrl-attrib-inner {
+  display: none;
+}
+
+.guess-map .maplibregl-ctrl-attrib a {
+  color: #aab5c4;
+}
+
+.guess-map.is-large .maplibregl-ctrl-bottom-right {
+  bottom: 12px;
+}
+
+.maplibregl-ctrl-attrib.maplibregl-compact {
+  min-height: 22px;
+}
+
+.maplibregl-canvas:focus {
+  outline: none;
+}
+
+/* Pulsing answer pin */
+.answer-pin {
+  position: relative;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 999px;
+  border: 1.5px solid rgba(94, 234, 212, 0.9);
+  background: rgba(7, 10, 15, 0.86);
+  box-shadow: 0 0 24px rgba(45, 212, 191, 0.5);
+}
+
+.answer-pin::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 999px;
+  border: 1px solid rgba(94, 234, 212, 0.45);
+  animation: pin-pulse 2s ease-out infinite;
+}
+
+@keyframes pin-pulse {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.9;
+  }
+  70% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+.guess-pin {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 3px solid #070a0f;
+  background: #5eead4;
+  box-shadow:
+    0 0 0 1.5px rgba(94, 234, 212, 0.9),
+    0 4px 16px rgba(0, 0, 0, 0.5);
+}
+
+.confetti-canvas {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+}
+
+@media (max-width: 767px) {
+  .mapillary-attribution-container {
+    bottom: calc(14px + env(safe-area-inset-bottom) + clamp(188px, 27vh, 236px)) !important;
+  }
+}

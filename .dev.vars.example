@@ -1,0 +1,9 @@
+# Copy this file to .dev.vars for local development.
+
+# Optional: a server-wide Mapillary client token. If omitted, the host can
+# paste a token into the app when creating a room.
+# MAPILLARY_TOKEN=MLY|...
+
+# Local-only: use the built-in demo location provider instead of Mapillary.
+# Useful for testing the room engine without a token.
+# IMAGE_PROVIDER=demo

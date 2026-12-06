@@ -1,0 +1,23 @@
+name = "meridian"
+main = "worker/index.ts"
+compatibility_date = "2024-12-30"
+workers_dev = true
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+[[durable_objects.bindings]]
+name = "GAME_ROOM"
+class_name = "GameRoom"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["GameRoom"]
+
+# Set MAPILLARY_TOKEN here or with `wrangler secret put MAPILLARY_TOKEN`.
+# The token is a public Mapillary client token and is exposed to the browser
+# by design so MapillaryJS can load imagery.
+# [vars]
+# MAPILLARY_TOKEN = "MLY|..."
