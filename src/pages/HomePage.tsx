@@ -469,8 +469,18 @@ export function HomePage() {
       </main>
 
       <footer className="relative z-10 border-t border-white/[0.06]">
-        <div className="mx-auto flex w-full max-w-6xl flex-col items-start justify-between gap-3 px-5 py-6 text-[11px] text-muted-2 sm:flex-row sm:items-center sm:px-8">
-          <Logo compact className="opacity-80" />
+        <div className="mx-auto flex w-full max-w-6xl flex-col items-start justify-between gap-4 px-5 py-6 text-[11px] text-muted-2 sm:flex-row sm:items-center sm:px-8">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <Logo compact className="opacity-80" />
+            <span className="hidden h-3 w-px bg-white/10 sm:block" aria-hidden="true" />
+            <p className="inline-flex items-center gap-1.5">
+              <Sparkles className="h-3 w-3 text-mint" aria-hidden="true" />
+              Created by{' '}
+              <span className="font-medium text-muted transition-colors hover:text-mint">
+                Suprith Shettigar
+              </span>
+            </p>
+          </div>
           <p className="max-w-2xl leading-relaxed">
             Free and non-commercial. Street imagery by{' '}
             <a

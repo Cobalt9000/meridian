@@ -254,6 +254,10 @@ function JoinGate({
         <p className="mt-4 text-center text-[10.5px] text-muted-2">
           Joining doesn't require a Mapillary token. The host supplies the imagery access.
         </p>
+        <p className="mt-2 flex items-center justify-center gap-1.5 text-[10.5px] text-muted-2">
+          <span className="h-1 w-1 rounded-full bg-mint/70" aria-hidden="true" />
+          Created by <span className="font-medium text-muted">Suprith Shettigar</span>
+        </p>
       </div>
     </div>
   );
