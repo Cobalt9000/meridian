@@ -4,6 +4,19 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#070a0f" />
+    <script>
+      // Apply the saved theme before first paint so light mode doesn't flash dark.
+      (() => {
+        try {
+          if (localStorage.getItem('meridian:theme') === 'light') {
+            document.documentElement.classList.remove('dark');
+            document.documentElement.classList.add('light');
+          }
+        } catch {
+          // Storage may be unavailable; fall back to the default dark theme.
+        }
+      })();
+    </script>
     <meta name="author" content="Suprith Shettigar" />
     <meta
       name="description"

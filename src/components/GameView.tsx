@@ -13,6 +13,7 @@ import type { PublicRoomState, PublicPlayer, LatLng, RoomSession } from '@shared
 import { Avatar, Badge, Button, IconButton } from '@/components/ui';
 import { GuessMap } from '@/components/GuessMap';
 import { Panorama } from '@/components/Panorama';
+import { ThemeToggle } from '@/components/ThemeToggle';
 import { useNow } from '@/lib/useNow';
 import type { RoomConnection } from '@/lib/useRoom';
 import {
@@ -122,7 +123,7 @@ export function GameView({
   const roundNumber = reveal?.roundIndex != null ? reveal.roundIndex + 1 : (round?.number ?? 1);
 
   return (
-    <div className="fixed inset-0 overflow-hidden bg-[#05090d]">
+    <div className="fixed inset-0 overflow-hidden bg-night">
       <Panorama
         imageId={round?.imageId ?? ''}
         token={session.mapillaryToken}
@@ -170,6 +171,7 @@ export function GameView({
 
         <div className="pointer-events-auto flex min-w-0 items-center gap-2">
           <PlayerRail players={state.players} meId={session.playerId} hostId={state.hostId} />
+          <ThemeToggle />
           <IconButton
             label="Leave room"
             onClick={onLeave}
@@ -191,41 +193,31 @@ export function GameView({
 
       <section
         className={cn(
-          'fixed z-30 flex flex-col overflow-hidden border border-white/[0.09] bg-[#0a0f15] shadow-[0_30px_100px_rgba(0,0,0,0.7)]',
+          'map-shell fixed z-30 flex flex-col overflow-hidden',
           fullMap
             ? 'inset-0 rounded-none border-0'
             : 'bottom-2.5 right-2.5 h-[clamp(188px,27vh,236px)] w-[min(94vw,372px)] rounded-2xl sm:bottom-4 sm:right-4',
         )}
       >
-        {phase === 'playing' && (
-          <div className="flex h-9 shrink-0 items-center justify-between border-b border-white/[0.07] px-3">
+        {phase === 'playing' && !expanded && (
+          <div className="flex h-9 shrink-0 items-center justify-between border-b border-edge px-3">
             <div className="flex items-center gap-1.5">
               <MapPin className="h-3.5 w-3.5 text-mint" />
               <span className="text-[11px] font-semibold text-chalk">Drop your pin</span>
               <span className="hidden text-[10px] text-muted-2 sm:inline">· click the map</span>
             </div>
             <div className="flex items-center gap-1.5">
-              {expanded && (
-                <a
-                  href="https://www.mapillary.com"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="rounded px-1 text-[9px] font-medium text-muted-2 transition-colors hover:text-mint"
-                >
-                  Imagery © Mapillary
-                </a>
-              )}
-              <span className="hidden rounded border border-white/[0.08] px-1.5 py-0.5 font-mono text-[9px] text-muted-2 sm:inline">
+              <span className="hidden rounded border border-edge px-1.5 py-0.5 font-mono text-[9px] text-muted-2 sm:inline">
                 M
               </span>
               <button
                 type="button"
-                onClick={() => setExpanded((value) => !value)}
-                aria-label={expanded ? 'Shrink map' : 'Expand map'}
-                title={expanded ? 'Shrink map (Esc)' : 'Expand map (M)'}
-                className="grid h-6 w-6 place-items-center rounded-md text-muted-2 transition-colors hover:bg-white/[0.06] hover:text-chalk focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint/60"
+                onClick={() => setExpanded(true)}
+                aria-label="Expand map"
+                title="Expand map (M)"
+                className="grid h-6 w-6 place-items-center rounded-md text-muted-2 transition-colors hover:bg-tint-strong hover:text-chalk focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint/60"
               >
-                {expanded ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
+                <Maximize2 className="h-3.5 w-3.5" />
               </button>
             </div>
           </div>
@@ -243,10 +235,32 @@ export function GameView({
             expanded={fullMap}
             onPick={pick}
           />
+
+          {expanded && phase === 'playing' && (
+            <div className="absolute bottom-3 left-3 z-20 flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setExpanded(false)}
+                title="Minimize map (Esc)"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-edge bg-ink/80 px-2.5 py-1.5 text-[11px] font-semibold text-chalk shadow-panel backdrop-blur-xl transition-colors hover:bg-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint/60"
+              >
+                <Minimize2 className="h-3.5 w-3.5 text-mint" />
+                Minimize map
+              </button>
+              <a
+                href="https://www.mapillary.com"
+                target="_blank"
+                rel="noreferrer"
+                className="rounded bg-ink/60 px-1.5 py-1 text-[9px] font-medium text-muted-2 backdrop-blur transition-colors hover:text-mint"
+              >
+                Imagery © Mapillary
+              </a>
+            </div>
+          )}
         </div>
 
         {phase === 'playing' && (
-          <div className="flex shrink-0 items-center gap-2.5 border-t border-white/[0.07] bg-[#0a0f15] px-2.5 py-2">
+          <div className="flex shrink-0 items-center gap-2.5 border-t border-edge bg-panel px-2.5 py-2">
             <div className="min-w-0 flex-1">
               <p className="truncate text-[10.5px] font-medium text-chalk">
                 {locked
@@ -354,9 +368,9 @@ export function GameView({
                     })}
                 </div>
 
-                <div className="shrink-0 border-t border-white/[0.07] bg-black/10 p-3">
+                <div className="shrink-0 border-t border-edge bg-shade p-3">
                   {state.lastError ? (
-                    <div className="mb-2 rounded-lg border border-ember/25 bg-ember/[0.08] px-2.5 py-2 text-[10.5px] leading-relaxed text-[#ffb3bf]">
+                    <div className="mb-2 rounded-lg border border-ember/25 bg-ember/[0.08] px-2.5 py-2 text-[10.5px] leading-relaxed text-ember">
                       {state.lastError}
                     </div>
                   ) : null}
@@ -426,13 +440,13 @@ function TimerRing({ progress, urgent }: { progress: number; urgent: boolean }) 
   const circumference = 2 * Math.PI * radius;
   return (
     <svg viewBox="0 0 24 24" className="h-6 w-6 -rotate-90" aria-hidden="true">
-      <circle cx="12" cy="12" r={radius} fill="none" stroke="rgba(255,255,255,0.1)" strokeWidth="2.5" />
+      <circle cx="12" cy="12" r={radius} fill="none" stroke="var(--edge)" strokeWidth="2.5" />
       <circle
         cx="12"
         cy="12"
         r={radius}
         fill="none"
-        stroke={urgent ? '#fb7185' : '#5eead4'}
+        stroke={urgent ? 'rgb(var(--ember))' : 'rgb(var(--mint))'}
         strokeWidth="2.5"
         strokeLinecap="round"
         strokeDasharray={circumference}
@@ -453,7 +467,7 @@ function PlayerRail({
   hostId: string;
 }) {
   return (
-    <div className="glass-soft flex max-w-[calc(100vw-176px)] items-center gap-1 overflow-x-auto rounded-2xl p-1.5 [scrollbar-width:none] sm:max-w-[55vw] [&::-webkit-scrollbar]:hidden">
+    <div className="glass-soft flex max-w-[calc(100vw-220px)] items-center gap-1 overflow-x-auto rounded-2xl p-1.5 [scrollbar-width:none] sm:max-w-[55vw] [&::-webkit-scrollbar]:hidden">
       {players.map((player) => (
         <div
           key={player.id}
@@ -469,17 +483,17 @@ function PlayerRail({
           <span className="relative">
             <Avatar name={player.name} color={player.color} size="xs" />
             {player.hasGuessed && (
-              <span className="absolute -bottom-0.5 -right-0.5 grid h-3 w-3 place-items-center rounded-full bg-mint text-ink ring-2 ring-[#0b1117]">
+              <span className="absolute -bottom-0.5 -right-0.5 grid h-3 w-3 place-items-center rounded-full bg-mint text-ink ring-2 ring-night">
                 <Check className="h-2 w-2" strokeWidth={3.5} />
               </span>
             )}
             {player.id === hostId && (
-              <span className="absolute -right-1 -top-1 grid h-3 w-3 place-items-center rounded-full bg-[#0b1117]">
+              <span className="absolute -right-1 -top-1 grid h-3 w-3 place-items-center rounded-full bg-night">
                 <Crown className="h-2.5 w-2.5 text-gold" />
               </span>
             )}
           </span>
-          <span className="min-w-[24px] font-mono text-[9.5px] font-medium tabular-nums text-[#b8c3d0]">
+          <span className="min-w-[24px] font-mono text-[9.5px] font-medium tabular-nums text-chalk-soft">
             {formatScore(player.score)}
           </span>
         </div>

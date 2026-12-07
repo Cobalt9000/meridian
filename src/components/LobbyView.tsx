@@ -17,6 +17,7 @@ import {
 import type { PublicRoomState, RoomSession, Settings } from '@shared/types';
 import { MAX_PLAYERS, ROUND_COUNT_OPTIONS, ROUND_SECONDS_OPTIONS } from '@shared/constants';
 import { Logo } from '@/components/Logo';
+import { ThemeToggle } from '@/components/ThemeToggle';
 import { Avatar, Badge, Button, ErrorNote } from '@/components/ui';
 import type { RoomConnection } from '@/lib/useRoom';
 import { cn } from '@/lib/utils';
@@ -112,6 +113,7 @@ export function LobbyView({
               />
               {room.connection === 'online' ? 'Live' : 'Reconnecting'}
             </span>
+            <ThemeToggle />
             <Button variant="ghost" size="sm" onClick={onLeave} icon={<LogOut className="h-3.5 w-3.5" />}>
               Leave
             </Button>
@@ -185,7 +187,7 @@ export function LobbyView({
                       <Avatar name={player.name} color={player.color} size="md" muted={!player.connected} />
                       <span
                         className={cn(
-                          'absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#0d1219]',
+                          'absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-panel',
                           player.connected ? 'bg-mint' : 'bg-muted-2',
                         )}
                       />
@@ -231,13 +233,13 @@ export function LobbyView({
                   </span>
                   <div>
                     <p className="text-[13px] text-muted-2">Empty seat</p>
-                    <p className="text-[10.5px] text-[#4e5b6c]">Invite a friend with the code above</p>
+                    <p className="text-[10.5px] text-muted-2">Invite a friend with the code above</p>
                   </div>
                 </div>
               ))}
             </div>
 
-            <div className="flex flex-col gap-3 border-t border-white/[0.07] bg-black/10 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col gap-3 border-t border-white/[0.07] bg-shade px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-[11.5px] text-muted-2">
                 {state.solo ? 'Your practice room is private.' : 'Anyone with the link can join the lobby.'}
               </p>
@@ -352,7 +354,7 @@ export function LobbyView({
             </section>
 
             <section className="rounded-[22px] border border-white/[0.06] bg-white/[0.018] p-4">
-              <h3 className="mb-2.5 flex items-center gap-2 text-[11.5px] font-semibold text-[#b9c3d0]">
+              <h3 className="mb-2.5 flex items-center gap-2 text-[11.5px] font-semibold text-chalk-soft">
                 <MapPin className="h-3.5 w-3.5 text-mint" />
                 Quick guide
               </h3>
@@ -399,7 +401,7 @@ function SettingRow({
           {options.find((option) => option.value === value)?.label}
         </span>
       </div>
-      <div className="grid grid-cols-3 gap-1 rounded-xl border border-white/[0.06] bg-black/20 p-1">
+      <div className="grid grid-cols-3 gap-1 rounded-xl border border-white/[0.06] bg-shade p-1">
         {options.map((option) => (
           <button
             key={option.value}

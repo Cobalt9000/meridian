@@ -8,6 +8,72 @@
 @layer base {
   :root {
     color-scheme: dark;
+    --white: 255 255 255;
+    --ink: 7 10 15;
+    --night: 10 14 20;
+    --panel: 15 20 28;
+    --panel-2: 20 27 37;
+    --line: 29 38 51;
+    --mint: 94 234 212;
+    --mint-strong: 45 212 191;
+    --mint-hover: 125 240 222;
+    --mint-dim: 26 107 98;
+    --gold: 245 196 81;
+    --ember: 251 113 133;
+    --sky: 96 165 250;
+    --iris: 167 139 250;
+    --chalk: 230 237 246;
+    --chalk-soft: 181 192 207;
+    --muted: 135 148 167;
+    --muted-2: 95 107 125;
+    --edge: rgb(255 255 255 / 0.09);
+    --edge-strong: rgb(255 255 255 / 0.17);
+    --tint: rgb(255 255 255 / 0.035);
+    --tint-strong: rgb(255 255 255 / 0.07);
+    --tint-hover: rgb(255 255 255 / 0.11);
+    --shade: rgb(0 0 0 / 0.22);
+    --grid-line: rgb(255 255 255 / 0.022);
+    --glass-highlight: rgb(255 255 255 / 0.045);
+    --glass-shadow: 0 24px 80px rgb(0 0 0 / 0.4);
+    --panel-shadow: 0 24px 80px rgb(0 0 0 / 0.45);
+    --map-shadow: 0 30px 100px rgb(0 0 0 / 0.55);
+    --scrollbar: 38 49 63;
+  }
+
+  html.light {
+    color-scheme: light;
+    /* Translucent white overlays (borders, chips, hover states) become ink
+       overlays on the light theme, so the existing utilities adapt in place. */
+    --white: 15 23 42;
+    --ink: 244 247 249;
+    --night: 235 240 244;
+    --panel: 255 255 255;
+    --panel-2: 241 245 248;
+    --line: 214 222 230;
+    --mint: 15 118 110;
+    --mint-strong: 13 148 136;
+    --mint-hover: 17 94 89;
+    --mint-dim: 153 246 228;
+    --gold: 180 83 9;
+    --ember: 225 29 72;
+    --sky: 37 99 235;
+    --iris: 124 58 237;
+    --chalk: 15 23 42;
+    --chalk-soft: 51 65 85;
+    --muted: 71 85 105;
+    --muted-2: 100 116 139;
+    --edge: rgb(15 23 42 / 0.12);
+    --edge-strong: rgb(15 23 42 / 0.24);
+    --tint: rgb(15 23 42 / 0.035);
+    --tint-strong: rgb(15 23 42 / 0.06);
+    --tint-hover: rgb(15 23 42 / 0.1);
+    --shade: rgb(15 23 42 / 0.045);
+    --grid-line: rgb(15 23 42 / 0.045);
+    --glass-highlight: rgb(255 255 255 / 0.7);
+    --glass-shadow: 0 24px 70px rgb(15 23 42 / 0.1);
+    --panel-shadow: 0 18px 50px rgb(15 23 42 / 0.14);
+    --map-shadow: 0 26px 70px rgb(15 23 42 / 0.16);
+    --scrollbar: 203 213 225;
   }
 
   html,
@@ -17,7 +83,7 @@
   }
 
   html {
-    background-color: #070a0f;
+    background-color: rgb(var(--ink));
   }
 
   body {
@@ -26,13 +92,13 @@
   }
 
   ::selection {
-    background: rgba(94, 234, 212, 0.28);
-    color: #f4fffc;
+    background: rgb(var(--mint) / 0.28);
+    color: rgb(var(--chalk));
   }
 
   * {
     scrollbar-width: thin;
-    scrollbar-color: #26313f transparent;
+    scrollbar-color: rgb(var(--scrollbar)) transparent;
   }
 
   *::-webkit-scrollbar {
@@ -41,7 +107,7 @@
   }
 
   *::-webkit-scrollbar-thumb {
-    background: #26313f;
+    background: rgb(var(--scrollbar));
     border-radius: 999px;
   }
 
@@ -57,29 +123,35 @@
 
 @layer components {
   .app-bg {
-    background-color: #070a0f;
+    background-color: rgb(var(--ink));
     background-image:
-      radial-gradient(ellipse 75% 55% at 50% -8%, rgba(45, 212, 191, 0.13), transparent 68%),
-      radial-gradient(ellipse 45% 35% at 100% 10%, rgba(96, 165, 250, 0.07), transparent 70%),
-      linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+      radial-gradient(ellipse 75% 55% at 50% -8%, rgb(var(--mint) / 0.13), transparent 68%),
+      radial-gradient(ellipse 45% 35% at 100% 10%, rgb(var(--sky) / 0.07), transparent 70%),
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
     background-size: auto, auto, 64px 64px, 64px 64px;
   }
 
   .glass {
-    @apply border border-white/[0.09] bg-panel/80 backdrop-blur-2xl;
+    @apply border border-edge bg-panel/80 backdrop-blur-2xl;
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.045),
-      0 24px 80px rgba(0, 0, 0, 0.4);
+      inset 0 1px 0 var(--glass-highlight),
+      var(--glass-shadow);
   }
 
   .glass-soft {
-    @apply border border-white/[0.07] bg-ink/65 backdrop-blur-xl;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    @apply border border-edge bg-ink/65 backdrop-blur-xl;
+    box-shadow: inset 0 1px 0 var(--glass-highlight);
+  }
+
+  .map-shell {
+    border: 1px solid var(--edge);
+    background-color: rgb(var(--panel));
+    box-shadow: var(--map-shadow);
   }
 
   .field {
-    @apply h-11 w-full rounded-xl border border-white/10 bg-black/25 px-3.5 text-sm text-chalk outline-none transition-colors placeholder:text-muted-2 focus:border-mint/50 focus:ring-2 focus:ring-mint/10;
+    @apply h-11 w-full rounded-xl border border-edge bg-shade px-3.5 text-sm text-chalk outline-none transition-colors placeholder:text-muted-2 focus:border-mint/50 focus:ring-2 focus:ring-mint/10;
   }
 
   .field-lg {
@@ -87,7 +159,27 @@
   }
 
   .hairline {
-    @apply h-px w-full bg-white/[0.07];
+    @apply h-px w-full bg-edge;
+  }
+
+  /* Player avatars are tinted with a per-player colour. On the light theme the
+     bright game palette is darkened so initials stay readable. */
+  .avatar {
+    color: var(--avatar-color);
+    background-color: color-mix(in srgb, var(--avatar-color) 12%, transparent);
+    border-color: color-mix(in srgb, var(--avatar-color) 27%, transparent);
+  }
+
+  html.light .avatar {
+    color: color-mix(in srgb, var(--avatar-color) 65%, #0f172a);
+    background-color: color-mix(in srgb, var(--avatar-color) 16%, transparent);
+    border-color: color-mix(in srgb, var(--avatar-color) 32%, transparent);
+  }
+
+  .avatar-muted {
+    color: rgb(var(--muted));
+    background-color: var(--tint);
+    border-color: var(--edge);
   }
 }
 
@@ -133,8 +225,8 @@
 }
 
 .guess-map .maplibregl-ctrl-group {
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(7, 10, 15, 0.72);
+  border: 1px solid var(--edge);
+  background: rgb(var(--ink) / 0.72);
   backdrop-filter: blur(12px);
   box-shadow: none;
   overflow: hidden;
@@ -147,11 +239,15 @@
 }
 
 .guess-map .maplibregl-ctrl-group button + button {
-  border-top-color: rgba(255, 255, 255, 0.08);
+  border-top-color: var(--edge);
 }
 
 .guess-map .maplibregl-ctrl-group button .maplibregl-ctrl-icon {
   filter: invert(80%);
+}
+
+html.light .guess-map .maplibregl-ctrl-group button .maplibregl-ctrl-icon {
+  filter: none;
 }
 
 .guess-map .maplibregl-ctrl-bottom-right {
@@ -165,9 +261,14 @@
 
 .guess-map .maplibregl-ctrl-attrib {
   border-radius: 5px;
-  background: rgba(7, 10, 15, 0.65) !important;
+  background: rgb(var(--ink) / 0.65) !important;
   font-size: 9px;
-  color: #8794a7;
+  color: rgb(var(--muted));
+}
+
+html.light .guess-map .maplibregl-ctrl-attrib {
+  background: rgb(255 255 255 / 0.8) !important;
+  color: rgb(var(--muted));
 }
 
 .guess-map .maplibregl-ctrl-attrib:not([open]) {
@@ -182,11 +283,24 @@
 }
 
 .guess-map .maplibregl-ctrl-attrib a {
-  color: #aab5c4;
+  color: rgb(var(--chalk-soft));
 }
 
 .guess-map.is-large .maplibregl-ctrl-bottom-right {
   bottom: 12px;
+}
+
+/* In fullscreen the top-right corner belongs to the game HUD (leave button),
+   so the zoom controls move to the bottom-right. During the reveal the
+   results card owns the bottom edge on phones, so the controls step aside. */
+.guess-map.is-large .maplibregl-ctrl-top-right {
+  top: auto;
+  bottom: 44px;
+  right: 10px;
+}
+
+.guess-map.is-large.is-reveal .maplibregl-ctrl-top-right {
+  display: none;
 }
 
 .maplibregl-ctrl-attrib.maplibregl-compact {
@@ -205,9 +319,9 @@
   height: 34px;
   place-items: center;
   border-radius: 999px;
-  border: 1.5px solid rgba(94, 234, 212, 0.9);
-  background: rgba(7, 10, 15, 0.86);
-  box-shadow: 0 0 24px rgba(45, 212, 191, 0.5);
+  border: 1.5px solid rgb(var(--mint) / 0.9);
+  background: rgb(var(--ink) / 0.86);
+  box-shadow: 0 0 24px rgb(var(--mint-strong) / 0.5);
 }
 
 .answer-pin::after {
@@ -215,7 +329,7 @@
   position: absolute;
   inset: -8px;
   border-radius: 999px;
-  border: 1px solid rgba(94, 234, 212, 0.45);
+  border: 1px solid rgb(var(--mint) / 0.45);
   animation: pin-pulse 2s ease-out infinite;
 }
 
@@ -238,11 +352,11 @@
   width: 22px;
   height: 22px;
   border-radius: 999px;
-  border: 3px solid #070a0f;
-  background: #5eead4;
+  border: 3px solid rgb(var(--ink));
+  background: rgb(var(--mint));
   box-shadow:
-    0 0 0 1.5px rgba(94, 234, 212, 0.9),
-    0 4px 16px rgba(0, 0, 0, 0.5);
+    0 0 0 1.5px rgb(var(--mint) / 0.9),
+    0 4px 16px rgb(0 0 0 / 0.5);
 }
 
 .confetti-canvas {

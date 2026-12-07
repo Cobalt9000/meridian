@@ -7,12 +7,12 @@ type ButtonSize = 'sm' | 'md' | 'lg';
 
 const VARIANTS: Record<ButtonVariant, string> = {
   primary:
-    'bg-mint text-ink font-semibold shadow-[0_10px_30px_-10px_rgba(94,234,212,0.55)] hover:bg-[#7df0de] active:bg-[#4fdecd] disabled:bg-mint/40 disabled:text-ink/60 disabled:shadow-none',
+    'bg-mint text-ink font-semibold shadow-[0_10px_30px_-10px_rgba(94,234,212,0.55)] hover:bg-mint-hover active:bg-mint-strong disabled:bg-mint/40 disabled:text-ink/60 disabled:shadow-none',
   secondary:
-    'bg-white/[0.07] text-chalk border border-white/10 hover:bg-white/[0.11] active:bg-white/[0.08] disabled:text-muted-2',
-  ghost: 'text-muted hover:text-chalk hover:bg-white/[0.06] disabled:text-muted-2',
+    'bg-tint-strong text-chalk border border-edge hover:bg-tint-hover active:bg-tint-strong disabled:text-muted-2',
+  ghost: 'text-muted hover:text-chalk hover:bg-tint-strong disabled:text-muted-2',
   outline:
-    'border border-white/15 text-chalk hover:border-mint/50 hover:text-mint hover:bg-mint/[0.06] disabled:text-muted-2 disabled:border-white/10',
+    'border border-edge-strong text-chalk hover:border-mint/50 hover:text-mint hover:bg-mint/[0.06] disabled:text-muted-2 disabled:border-edge',
   danger:
     'bg-ember/15 text-ember border border-ember/25 hover:bg-ember/20 disabled:opacity-50',
 };
@@ -69,7 +69,7 @@ export function IconButton({
       aria-label={label}
       title={label}
       className={cn(
-        'inline-grid h-9 w-9 place-items-center rounded-lg border border-white/10 bg-ink/50 text-muted backdrop-blur transition-colors hover:border-white/20 hover:text-chalk focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint/70',
+        'inline-grid h-9 w-9 place-items-center rounded-lg border border-edge bg-ink/50 text-muted backdrop-blur transition-colors hover:border-edge-strong hover:text-chalk focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint/70',
         className,
       )}
     >
@@ -83,7 +83,7 @@ export function Spinner({ className }: { className?: string }) {
     <span
       role="status"
       aria-label="Loading"
-      className={cn('inline-block h-5 w-5 animate-spin rounded-full border-2 border-white/15 border-t-mint', className)}
+      className={cn('inline-block h-5 w-5 animate-spin rounded-full border-2 border-edge border-t-mint', className)}
     />
   );
 }
@@ -108,16 +108,14 @@ export function Avatar({
     lg: 'h-14 w-14 text-base',
   }[size];
 
-  const style: CSSProperties = {
-    color: muted ? '#8794a7' : color,
-    backgroundColor: muted ? 'rgba(255,255,255,0.05)' : `${color}1f`,
-    borderColor: muted ? 'rgba(255,255,255,0.08)' : `${color}45`,
-  };
+  const style = {
+    '--avatar-color': muted ? 'rgb(var(--muted))' : color,
+  } as CSSProperties;
 
   return (
     <span
       className={cn(
-        'inline-grid shrink-0 place-items-center rounded-full border font-semibold tracking-wide',
+        'avatar inline-grid shrink-0 place-items-center rounded-full border font-semibold tracking-wide',
         dimensions,
         className,
       )}
@@ -139,7 +137,7 @@ export function Badge({
   className?: string;
 }) {
   const tones = {
-    neutral: 'border-white/10 bg-white/[0.04] text-muted',
+    neutral: 'border-edge bg-tint text-muted',
     mint: 'border-mint/25 bg-mint/10 text-mint',
     gold: 'border-gold/30 bg-gold/10 text-gold',
     rose: 'border-ember/25 bg-ember/10 text-ember',
@@ -168,7 +166,7 @@ export function ErrorNote({
     <div
       role="alert"
       className={cn(
-        'rounded-xl border border-ember/25 bg-ember/[0.08] px-3.5 py-3 text-[13px] leading-relaxed text-[#ffb3bf]',
+        'rounded-xl border border-ember/25 bg-ember/[0.08] px-3.5 py-3 text-[13px] leading-relaxed text-ember',
         className,
       )}
     >

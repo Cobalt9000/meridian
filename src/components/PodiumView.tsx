@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import type { PublicRoomState, RoomSession } from '@shared/types';
 import { Logo } from '@/components/Logo';
+import { ThemeToggle } from '@/components/ThemeToggle';
 import { Avatar, Badge, Button } from '@/components/ui';
 import type { RoomConnection } from '@/lib/useRoom';
 import { clearSession } from '@/lib/session';
@@ -95,6 +96,7 @@ export function PodiumView({
             <span className="hidden font-mono text-[10px] tracking-[0.18em] text-muted-2 sm:inline">
               ROOM {state.code}
             </span>
+            <ThemeToggle />
             <Button variant="ghost" size="sm" onClick={onLeave} icon={<DoorOpen className="h-3.5 w-3.5" />}>
               Leave
             </Button>

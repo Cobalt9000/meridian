@@ -74,7 +74,7 @@ export function Panorama({
   }, [imageId, token, isDemo, attempt]);
 
   return (
-    <div className="absolute inset-0 overflow-hidden bg-[#060b10]">
+    <div className="absolute inset-0 overflow-hidden bg-night">
       {isDemo ? (
         <DemoPanorama />
       ) : (
@@ -82,7 +82,7 @@ export function Panorama({
       )}
 
       {!isDemo && status === 'loading' && (
-        <div className="pointer-events-none absolute inset-0 grid place-items-center bg-[#060b10]">
+        <div className="pointer-events-none absolute inset-0 grid place-items-center bg-night">
           <div className="flex flex-col items-center gap-3">
             <div className="relative grid h-12 w-12 place-items-center rounded-2xl border border-white/10 bg-white/[0.03]">
               <Loader2 className="h-5 w-5 animate-spin text-mint" />
@@ -96,7 +96,7 @@ export function Panorama({
       )}
 
       {!isDemo && status === 'error' && (
-        <div className="absolute inset-0 grid place-items-center bg-[#060b10] px-6">
+        <div className="absolute inset-0 grid place-items-center bg-night px-6">
           <div className="glass max-w-sm rounded-2xl p-5 text-center">
             <span className="mx-auto mb-3 grid h-11 w-11 place-items-center rounded-xl border border-gold/25 bg-gold/10">
               <TriangleAlert className="h-5 w-5 text-gold" />
@@ -131,7 +131,7 @@ export function Panorama({
 
 function DemoPanorama() {
   return (
-    <div className="absolute inset-0 overflow-hidden bg-[#071114]">
+    <div className="absolute inset-0 overflow-hidden bg-night">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_65%_60%_at_50%_30%,rgba(94,234,212,0.14),transparent_65%),radial-gradient(ellipse_50%_40%_at_80%_80%,rgba(96,165,250,0.1),transparent_70%)]" />
       <div className="absolute inset-0 bg-grid-fade bg-grid opacity-[0.18]" />
       <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink to-transparent" />

@@ -6,16 +6,20 @@ import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import type { LatLng, PublicPlayer, PublicReveal } from '@shared/types';
 import { Button } from '@/components/ui';
+import { useTheme } from '@/lib/theme';
 import { cn } from '@/lib/utils';
 
-const DARK_STYLE = 'https://tiles.openfreemap.org/styles/dark';
+const MAP_STYLES = {
+  dark: 'https://tiles.openfreemap.org/styles/dark',
+  light: 'https://tiles.openfreemap.org/styles/positron',
+} as const;
 
 function guessMarkerElement(color: string, title: string, mine = false): HTMLDivElement {
   const element = document.createElement('div');
   element.className = 'guess-pin';
   element.title = title;
   element.style.background = color;
-  element.style.boxShadow = `0 0 0 1.5px ${color}, 0 0 0 5px rgba(7, 10, 15, 0.55), 0 4px 16px rgba(0,0,0,0.5)`;
+  element.style.boxShadow = `0 0 0 1.5px ${color}, 0 0 0 5px rgb(var(--ink) / 0.55), 0 4px 16px rgba(0,0,0,0.5)`;
   if (mine) {
     element.style.width = '26px';
     element.style.height = '26px';
@@ -61,6 +65,7 @@ export function GuessMap({
   const markersRef = useRef<Marker[]>([]);
   const onPickRef = useRef(onPick);
   const pickEnabledRef = useRef(!disabled);
+  const theme = useTheme();
 
   const [loaded, setLoaded] = useState(false);
   const [mapError, setMapError] = useState(false);
@@ -87,7 +92,7 @@ export function GuessMap({
 
         const map = new maplibregl.Map({
           container: containerRef.current,
-          style: DARK_STYLE,
+          style: MAP_STYLES[theme],
           center: [12, 20],
           zoom: 1.15,
           minZoom: 0,
@@ -144,7 +149,7 @@ export function GuessMap({
       localMap?.remove();
       if (mapRef.current === localMap) mapRef.current = null;
     };
-  }, [retry]);
+  }, [retry, theme]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -278,14 +283,15 @@ export function GuessMap({
   return (
     <div
       className={cn(
-        'guess-map relative h-full w-full overflow-hidden rounded-[inherit] bg-[#0a1218]',
+        'guess-map relative h-full w-full overflow-hidden rounded-[inherit] bg-night',
         expanded && 'is-large',
+        expanded && phase === 'reveal' && 'is-reveal',
       )}
     >
       <div ref={containerRef} className="h-full w-full" />
 
       {!loaded && !mapError && (
-        <div className="pointer-events-none absolute inset-0 grid place-items-center bg-[#0a1218]">
+        <div className="pointer-events-none absolute inset-0 grid place-items-center bg-night">
           <div className="flex flex-col items-center gap-2.5">
             <Loader2 className="h-5 w-5 animate-spin text-mint" />
             <span className="text-[11px] text-muted-2">Loading map…</span>
@@ -294,9 +300,9 @@ export function GuessMap({
       )}
 
       {mapError && (
-        <div className="absolute inset-0 grid place-items-center bg-[#0a1218] px-5">
+        <div className="absolute inset-0 grid place-items-center bg-night px-5">
           <div className="text-center">
-            <span className="mx-auto mb-3 grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-white/[0.04]">
+            <span className="mx-auto mb-3 grid h-10 w-10 place-items-center rounded-xl border border-edge bg-tint">
               <MapPinned className="h-4 w-4 text-muted" />
             </span>
             <p className="text-[12px] font-medium text-chalk">The map didn't load.</p>

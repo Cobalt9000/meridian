@@ -131,7 +131,7 @@ export function RoomSessionView({ session }: { session: RoomSession }) {
 
       {room.error && (
         <div className="fixed inset-x-0 top-[110px] z-[80] flex justify-center px-3">
-          <div className="pointer-events-auto flex max-w-md items-start gap-2.5 rounded-xl border border-ember/25 bg-[#1a1015]/95 px-3.5 py-3 text-[12px] text-[#ffc0c9] shadow-panel backdrop-blur-xl">
+          <div className="pointer-events-auto flex max-w-md items-start gap-2.5 rounded-xl border border-ember/25 bg-panel/95 px-3.5 py-3 text-[12px] text-ember shadow-panel backdrop-blur-xl">
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-ember" />
             <p className="min-w-0 flex-1 leading-relaxed">{room.error.message}</p>
             <button

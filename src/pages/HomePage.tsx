@@ -19,6 +19,7 @@ import type { AppConfig } from '@shared/types';
 import { DEFAULT_SETTINGS } from '@shared/constants';
 import { HeroPreview } from '@/components/HeroPreview';
 import { Logo } from '@/components/Logo';
+import { ThemeToggle } from '@/components/ThemeToggle';
 import { Badge, Button, ErrorNote } from '@/components/ui';
 import { ApiError, createRoom, fetchConfig, joinRoom } from '@/lib/api';
 import { loadIdentity, randomName, saveIdentity, saveSession } from '@/lib/session';
@@ -148,6 +149,7 @@ export function HomePage() {
           >
             How it works
           </a>
+          <ThemeToggle />
         </div>
       </header>
 
@@ -162,7 +164,7 @@ export function HomePage() {
             <h1 className="font-display text-[clamp(2.7rem,6.2vw,4.7rem)] font-semibold leading-[0.94] tracking-[-0.055em] text-chalk">
               Read the street.
               <br />
-              <span className="bg-gradient-to-r from-mint via-[#8ff5e6] to-sky bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-mint via-mint-hover to-sky bg-clip-text text-transparent">
                 Pin the planet.
               </span>
             </h1>
@@ -182,7 +184,7 @@ export function HomePage() {
               ].map(({ icon: Icon, label }) => (
                 <span
                   key={label}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.035] px-3 py-1.5 text-[11.5px] font-medium text-[#b5c0cf]"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.035] px-3 py-1.5 text-[11.5px] font-medium text-chalk-soft"
                 >
                   <Icon className="h-3.5 w-3.5 text-mint" />
                   {label}
@@ -322,7 +324,7 @@ export function HomePage() {
 
               {error && <ErrorNote className="mt-4">{error}</ErrorNote>}
 
-              <div className="mt-4 rounded-xl border border-white/[0.06] bg-black/20">
+              <div className="mt-4 rounded-xl border border-white/[0.06] bg-shade">
                 <button
                   type="button"
                   onClick={() => setTokenOpen((open) => !open)}
@@ -331,7 +333,7 @@ export function HomePage() {
                 >
                   <KeyRound className="h-3.5 w-3.5 shrink-0 text-muted-2" />
                   <span className="min-w-0 flex-1">
-                    <span className="block text-[11px] font-medium text-[#aeb9c8]">Mapillary imagery token</span>
+                    <span className="block text-[11px] font-medium text-chalk-soft">Mapillary imagery token</span>
                     <span className="block truncate text-[10px] text-muted-2">
                       {config?.demoMode
                         ? 'Demo mode · no token needed'
@@ -382,7 +384,7 @@ export function HomePage() {
                           href="https://www.mapillary.com/dashboard/developers"
                           target="_blank"
                           rel="noreferrer"
-                          className="mt-2 inline-flex items-center gap-1 text-[11px] font-medium text-mint hover:text-[#8ff5e6]"
+                          className="mt-2 inline-flex items-center gap-1 text-[11px] font-medium text-mint hover:text-mint-hover"
                         >
                           Get a free client token
                           <ArrowUpRight className="h-3 w-3" />

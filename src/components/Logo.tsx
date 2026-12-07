@@ -9,7 +9,7 @@ export function Logo({
 }) {
   return (
     <span className={cn('inline-flex items-center gap-2.5', className)}>
-      <span className="relative grid h-9 w-9 place-items-center rounded-xl border border-white/10 bg-white/[0.04] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+      <span className="relative grid h-9 w-9 place-items-center rounded-xl border border-edge bg-tint shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
         <svg viewBox="0 0 32 32" className="h-6 w-6" aria-hidden="true">
           <circle cx="16" cy="16" r="10.5" fill="none" stroke="#2a3a48" strokeWidth="1.4" />
           <circle cx="16" cy="16" r="6" fill="none" stroke="#2a3a48" strokeWidth="1.4" />

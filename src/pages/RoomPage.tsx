@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import type { RoomInfoResponse, RoomSession } from '@shared/types';
 import { Logo } from '@/components/Logo';
+import { ThemeToggle } from '@/components/ThemeToggle';
 import { Badge, Button, ErrorNote, Spinner } from '@/components/ui';
 import { ApiError, fetchRoomInfo, joinRoom } from '@/lib/api';
 import { loadIdentity, loadSession, saveIdentity, saveSession } from '@/lib/session';
@@ -138,9 +139,12 @@ function JoinGate({
           <Link to="/" className="rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint/60">
             <Logo />
           </Link>
-          <Button variant="ghost" size="sm" onClick={() => navigate('/')} icon={<ArrowLeft className="h-4 w-4" />}>
-            Home
-          </Button>
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            <Button variant="ghost" size="sm" onClick={() => navigate('/')} icon={<ArrowLeft className="h-4 w-4" />}>
+              Home
+            </Button>
+          </div>
         </div>
       </header>
 
